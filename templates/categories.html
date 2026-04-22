@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage Categories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background: linear-gradient(135deg, #7c3aed, #ea580c); min-height: 100vh; }
+    </style>
+</head>
+<body class="text-white">
+    <div class="container mx-auto p-4">
+        <h1 class="text-3xl font-bold mb-4">Manage Categories</h1>
+        <a href="{{ url_for('add_category') }}" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded mb-4 inline-block">Add Category</a>
+        <ul class="space-y-2">
+            {% for category in categories %}
+            <li class="bg-white text-gray-800 p-4 rounded-lg shadow-lg flex justify-between items-center">
+                <span>{{ category.name }}</span>
+                <div class="space-x-2">
+                    <a href="{{ url_for('edit_category', id=category.id) }}" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded">Edit</a>
+                    <a href="{{ url_for('delete_category', id=category.id) }}" class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded" onclick="return confirm('Are you sure?')">Delete</a>
+                </div>
+            </li>
+            {% endfor %}
+        </ul>
+        <a href="{{ url_for('index') }}" class="mt-4 inline-block bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded">Back to Home</a>
+    </div>
+</body>
+</html>
